@@ -1,5 +1,5 @@
 const WebSocket = require('ws');
-const WS_PORT = 8081;
+const WS_PORT = process.env.PORT || 8081;
 
 const wss = new WebSocket.Server({ port: WS_PORT });
 console.log(`WebSocket Signaling Server running on ws://localhost:${WS_PORT}`);
@@ -55,4 +55,5 @@ wss.on('connection', function connection(ws) {
             if (peer1) peer1.send(JSON.stringify({ type: 'disconnection', message: 'The other peer disconnected.' }));
         }
     });
+
 });
